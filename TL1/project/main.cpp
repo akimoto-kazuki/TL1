@@ -15,6 +15,8 @@
 #include <cassert>
 #include <dxgidebug.h>
 #include <dxcapi.h>
+
+#include "json.hpp"
 // DirectXを使うため
 #include "externals/DirectXTex/DirectXTex.h"
 // 入力デバイス
@@ -82,6 +84,76 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 	//標準のメッセージ処理を行う
 	return DefWindowProc(hwnd, msg, wparam, lparam);
+}
+
+struct ObjectData
+{
+	std::string type;
+	std::string name;
+	Transform transform;
+	std::string filename;
+};
+
+struct LevelData
+{
+	std::string name;
+	std::vector<ObjectData> objects;
+};
+
+LevelData* LodaJson()
+{
+	const std::string fullpath = std::string("resources/level/") + "scene.json";
+	std::ifstream file;
+	file.open(fullpath);
+	if (file.fail())
+	{
+		assert(0);
+	}
+	nlohmann::json deserialized;
+
+	// 解凍
+	file >> deserialized;
+
+	assert(deserialized.is_object());
+	assert(deserialized.contains("name"));
+	assert(deserialized["name"].is_string());
+
+	LevelData* levelData = new LevelData();
+
+	levelData->name = deserialized["name"].get<std::string>();
+	assert(levelData->name == "scene");
+
+	for (nlohmann::json& object : deserialized["objects"])
+	{
+		assert(object.contains("type"));
+		if (object["type"].get<std::string>() == "MESH")
+		{
+			levelData->objects.emplace_back(ObjectData{});
+			ObjectData& objectData = levelData->objects.back();
+
+			objectData.type = object["type"].get<std::string>();
+			objectData.name = object["name"].get<std::string>();
+
+			nlohmann::json& transform = object["transform"];
+
+			objectData.transform.translate.x = (float)transform["translation"][0];
+			objectData.transform.translate.y = (float)transform["translation"][2];
+			objectData.transform.translate.z = (float)transform["translation"][1];
+			objectData.transform.rotate.x = (float)transform["rotation"][0];
+			objectData.transform.rotate.y = (float)transform["rotation"][2];
+			objectData.transform.rotate.z = (float)transform["rotation"][1];
+			objectData.transform.scale.x = (float)transform["scaling"][0];
+			objectData.transform.scale.y = (float)transform["scaling"][2];
+			objectData.transform.scale.z = (float)transform["scaling"][1];
+
+			if (object.contains("file_name"))
+			{
+				objectData.filename = object["file_name"].get<std::string>();
+			}
+		}
+	}
+
+	return levelData;
 }
 
 //Windouwsアプリでのエントリーポイント(main関数)
@@ -160,6 +232,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 		TextureManager::GetInstance()->LoadTexture(spriteFile[i]);
 	}
 	ModelManager::GetInstance()->LoadModel("terrain.obj");
+	ModelManager::GetInstance()->LoadModel("plane.obj");
+	ModelManager::GetInstance()->LoadModel("sphere.obj");
 
 	TextureManager::GetInstance()->LoadTexture("resources/skybox.dds");
 	uint32_t skyboxTextureIndex = TextureManager::GetInstance()->GetTextureIndexByFilepath("resources/skybox.dds");
@@ -180,6 +254,38 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 	skyBox->Initialize(skyBoxCommon);
 	// 3. 読み込んだテクスチャの番号を SkyBox に教える
 	skyBox->SetTextureIndex(skyboxTextureIndex);
+
+	// レベルデータ
+	std::list <std::unique_ptr<Object3d>> objects;
+	
+	LevelData* levelData = LodaJson();
+
+	if (levelData)
+	{
+		for (auto& objectData : levelData->objects)
+		{
+			auto model = std::make_unique<Object3d>();
+			if (objectData.filename == "Cube")
+			{
+				model->Initialize(object3dCommon);
+				model->SetModel("plane.obj");
+				model->SetEnvironmentTextureIndex(skyboxTextureIndex);
+			}
+			else if (objectData.filename == "A")
+			{
+				model->Initialize(object3dCommon);
+				model->SetModel("sphere.obj");
+				model->SetEnvironmentTextureIndex(skyboxTextureIndex);
+			}
+			else if (objectData.filename == "B")
+			{
+				model->Initialize(object3dCommon);
+				model->SetModel("terrain.obj");
+				model->SetEnvironmentTextureIndex(skyboxTextureIndex);
+			}
+			objects.push_back(std::move(model));
+		}
+	}
 
 	// ★ここに追加：パーティクルマネージャの初期化
 	ParticleManager::GetInstance()->Initialize(dxCommon, srvManager,camera);
@@ -302,6 +408,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			object3d->SetRotate(objRotate);
 			object3d->SetTranslate(objPosition);
 
+			for (auto& objectData : objects)
+			{
+				objectData->Update();
+			}
+
 			// 3. 更新
 			skyBox->Update();
 
@@ -360,6 +471,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			object3dCommon->DrawCommon();
 			object3d->Draw();
 
+			for (auto& objectData : objects)
+			{
+				objectData->Draw();
+			}
+
 			// 4. 描画
 			skyBoxCommon->DrawCommon(); // Skybox用のルートシグネチャ・PSOに切り替え
 			skyBox->Draw();             // 引数なしでスッキリ呼び出せます！
@@ -399,6 +515,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 	delete object3d;
 	delete skyBox;
 	delete camera;
+	delete levelData;
 	// ★ここに追加：エミッターの削除
 	// (ParticleManagerはシングルトンなのでdelete不要です)
 	delete particleEmitterEffect;
