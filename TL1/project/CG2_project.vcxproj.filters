@@ -1,0 +1,303 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{28d52f01-1545-4cc6-9859-1adf27442a1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\namespace">
+      <UniqueIdentifier>{aa6e406d-47a3-4d69-9773-fc462458c9ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\2d">
+      <UniqueIdentifier>{d5cfdd24-c374-4146-95f5-dd15f1734e34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\2d\Sprite">
+      <UniqueIdentifier>{bd07ca74-aa61-4abc-badc-c86ee018561f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\3d">
+      <UniqueIdentifier>{82a24900-e2e7-49bd-a70c-c2e652911b6e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\3d\Model">
+      <UniqueIdentifier>{533c636d-ae49-4825-a997-2ab142828815}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\3d\Object3d">
+      <UniqueIdentifier>{958d4b3e-4be3-441f-923d-f4603ff8289d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\namespace">
+      <UniqueIdentifier>{a817c845-3f49-4280-8191-d5d85ccf3188}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\2d">
+      <UniqueIdentifier>{dc96e4fb-0669-4f69-bc66-07178f812eea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\2d\Sprite">
+      <UniqueIdentifier>{dd0ae0f7-9b1b-4e61-b7a3-3593831d5b2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\3d">
+      <UniqueIdentifier>{e3512b77-5344-4070-a405-041ba656b369}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\3d\Object3d">
+      <UniqueIdentifier>{e548482a-87d0-4e46-ab87-846b79117e1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\3d\Model">
+      <UniqueIdentifier>{1e249632-6497-4d26-abea-b417996b89ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl">
+      <UniqueIdentifier>{6c9f5658-1887-4f0a-9467-8f8436c6b06b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\Sprite">
+      <UniqueIdentifier>{5808d023-fda0-4773-a603-45b651130236}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\Object">
+      <UniqueIdentifier>{4f3f46f7-dc2f-4961-9704-fb8f5d5fcc7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\SkyBox">
+      <UniqueIdentifier>{fd3cc19a-35fb-43eb-8403-23a664c2fe4e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\3d\SkyBox">
+      <UniqueIdentifier>{3b2cd2b6-a510-44ab-975d-559af6190add}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\3d\SkyBox">
+      <UniqueIdentifier>{3af33331-5eec-4baf-bd09-9b6d49848758}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\Particle">
+      <UniqueIdentifier>{4226c0a1-f9ea-4ce2-ad5d-ca4665a48577}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ソース ファイル\3d\Particle">
+      <UniqueIdentifier>{c21ffe7f-9bdd-4bcc-b02e-74eca5243dfc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ヘッダー ファイル\3d\Particle">
+      <UniqueIdentifier>{106d5f83-fb9e-4daf-a07b-6e5f87c489ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\PostEffect">
+      <UniqueIdentifier>{51b78379-4875-4f5e-8d2b-be6f913f2447}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\PostEffect\FullScreen">
+      <UniqueIdentifier>{bf7f1e26-e535-498c-8e80-05fb0c884edf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="リソース ファイル\hlsl\PostEffect\GrayScale">
+      <UniqueIdentifier>{37d8ca12-4b6c-470a-bdef-c1ee6ddb0f36}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Input.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="WinApp.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="DirectXCommon.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="D3DResourceLeakChecker.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="StringUtility.cpp">
+      <Filter>Engine\ソース ファイル\namespace</Filter>
+    </ClCompile>
+    <ClCompile Include="Logger.cpp">
+      <Filter>Engine\ソース ファイル\namespace</Filter>
+    </ClCompile>
+    <ClCompile Include="Sprite.cpp">
+      <Filter>Engine\ソース ファイル\2d\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteCommon.cpp">
+      <Filter>Engine\ソース ファイル\2d\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="MyMath.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Object3d.cpp">
+      <Filter>Engine\ソース ファイル\3d\Object3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Object3dCommon.cpp">
+      <Filter>Engine\ソース ファイル\3d\Object3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>Engine\ソース ファイル\3d\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelCommon.cpp">
+      <Filter>Engine\ソース ファイル\3d\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelManager.cpp">
+      <Filter>Engine\ソース ファイル\3d\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Engine\ソース ファイル\3d</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureManager.cpp">
+      <Filter>Engine\ソース ファイル\2d\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="SrvManager.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGuiManager.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="SkyBox.cpp">
+      <Filter>Engine\ソース ファイル\3d\SkyBox</Filter>
+    </ClCompile>
+    <ClCompile Include="SkyBoxCommon.cpp">
+      <Filter>Engine\ソース ファイル\3d\SkyBox</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleManager.cpp">
+      <Filter>Engine\ソース ファイル\3d\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleEmitter.cpp">
+      <Filter>Engine\ソース ファイル\3d\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="PostEffect.cpp">
+      <Filter>Engine\ソース ファイル</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="resources\shaders\Sprite.PS.hlsl">
+      <Filter>リソース ファイル\hlsl\Sprite</Filter>
+    </FxCompile>
+    <FxCompile Include="resources\shaders\Sprite.VS.hlsl">
+      <Filter>リソース ファイル\hlsl\Sprite</Filter>
+    </FxCompile>
+    <FxCompile Include="Object3d.VS.hlsl">
+      <Filter>リソース ファイル\hlsl\Object</Filter>
+    </FxCompile>
+    <FxCompile Include="Object3d.PS.hlsl">
+      <Filter>リソース ファイル\hlsl\Object</Filter>
+    </FxCompile>
+    <FxCompile Include="SkyboxPS.hlsl">
+      <Filter>リソース ファイル\hlsl\SkyBox</Filter>
+    </FxCompile>
+    <FxCompile Include="SkyboxVS.hlsl">
+      <Filter>リソース ファイル\hlsl\SkyBox</Filter>
+    </FxCompile>
+    <FxCompile Include="Particle.PS.hlsl">
+      <Filter>リソース ファイル\hlsl\Particle</Filter>
+    </FxCompile>
+    <FxCompile Include="Particle.VS.hlsl">
+      <Filter>リソース ファイル\hlsl\Particle</Filter>
+    </FxCompile>
+    <FxCompile Include="FullScreen.PS.hlsl">
+      <Filter>リソース ファイル\hlsl\PostEffect\FullScreen</Filter>
+    </FxCompile>
+    <FxCompile Include="FullScreen.VS.hlsl">
+      <Filter>リソース ファイル\hlsl\PostEffect\FullScreen</Filter>
+    </FxCompile>
+    <FxCompile Include="GrayScale.PS.hlsl">
+      <Filter>リソース ファイル\hlsl\PostEffect\GrayScale</Filter>
+    </FxCompile>
+    <FxCompile Include="GrayScale.VS.hlsl">
+      <Filter>リソース ファイル\hlsl\PostEffect\GrayScale</Filter>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Input.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="WinApp.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="DirectXCommon.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="D3DResourceLeakChecker.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger.h">
+      <Filter>Engine\ヘッダー ファイル\namespace</Filter>
+    </ClInclude>
+    <ClInclude Include="StringUtility.h">
+      <Filter>Engine\ヘッダー ファイル\namespace</Filter>
+    </ClInclude>
+    <ClInclude Include="Sprite.h">
+      <Filter>Engine\ヘッダー ファイル\2d\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteCommon.h">
+      <Filter>Engine\ヘッダー ファイル\2d\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="MyMath.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Object3d.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Object3d</Filter>
+    </ClInclude>
+    <ClInclude Include="Object3dCommon.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Object3d</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelCommon.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelManager.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Engine\ヘッダー ファイル\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="SrvManager.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGuiManager.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="SkyBox.h">
+      <Filter>Engine\ヘッダー ファイル\3d\SkyBox</Filter>
+    </ClInclude>
+    <ClInclude Include="SkyBoxCommon.h">
+      <Filter>Engine\ヘッダー ファイル\3d\SkyBox</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleManager.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleEmitter.h">
+      <Filter>Engine\ヘッダー ファイル\3d\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureManager.h">
+      <Filter>Engine\ヘッダー ファイル\2d\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="PostEffect.h">
+      <Filter>Engine\ヘッダー ファイル</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="resources\shaders\Sprite.hlsli">
+      <Filter>リソース ファイル\hlsl\Sprite</Filter>
+    </None>
+    <None Include="Object3d.hlsli">
+      <Filter>リソース ファイル\hlsl\Object</Filter>
+    </None>
+    <None Include="Skybox.hlsli">
+      <Filter>リソース ファイル\hlsl\SkyBox</Filter>
+    </None>
+    <None Include="Particle.hlsli">
+      <Filter>リソース ファイル\hlsl\Particle</Filter>
+    </None>
+    <None Include="FullScreen.hlsli">
+      <Filter>リソース ファイル\hlsl\PostEffect\FullScreen</Filter>
+    </None>
+    <None Include="GrayScale.hlsli">
+      <Filter>リソース ファイル\hlsl\PostEffect\GrayScale</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="CG2_project.rc">
+      <Filter>リソース ファイル</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
